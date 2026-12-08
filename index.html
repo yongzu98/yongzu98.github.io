@@ -31,7 +31,7 @@ p{margin:10px 0 0;color:#6B7684;font-size:clamp(16px,3.5vw,20px)}
   <p>나와 입맛 맞는 사람이 좋아한 맛집</p>
 </a>
 <script>
-let gone=false;const go=()=>{if(gone)return;gone=true;document.getElementById('intro').classList.add('out');setTimeout(()=>location.replace('/food-taste-map/'),900);};
+let gone=false;const go=()=>{if(gone)return;gone=true;document.getElementById('intro').classList.add('out');try{sessionStorage.setItem('fromIntro','1')}catch(e){}setTimeout(()=>location.replace('/food-taste-map/'),900);};
 setTimeout(go,1800);document.body.addEventListener('click',go,{once:true});
 </script>
 </body>
