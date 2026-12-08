@@ -12,16 +12,16 @@
 <meta property="og:url" content="https://yongzu98.github.io/">
 <meta property="og:image" content="https://yongzu98.github.io/food-taste-map/og.png">
 <!-- 검색엔진 소유 확인 태그 (네이버 서치어드바이저 / 구글 서치 콘솔) -->
-<meta http-equiv="refresh" content="2;url=/food-taste-map/">
+<noscript><meta http-equiv="refresh" content="3;url=/food-taste-map/"></noscript>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 html,body{height:100%;margin:0}
 body{display:grid;place-items:center;background:#fff;color:#191F28;font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;letter-spacing:-.03em;cursor:pointer}
-.intro{text-align:center;animation:in .7s cubic-bezier(.22,1,.36,1) both}
+.intro{text-align:center;animation:in 1s cubic-bezier(.22,1,.36,1) both;transition:opacity .9s cubic-bezier(.4,0,.2,1),transform .9s cubic-bezier(.4,0,.2,1),filter .9s}
 h1{margin:0;font-size:clamp(32px,7vw,52px);font-weight:700}
 p{margin:10px 0 0;color:#6B7684;font-size:clamp(16px,3.5vw,20px)}
-.out{opacity:0;transform:translateY(-8px);transition:opacity .35s,transform .35s}
-@keyframes in{from{opacity:0;transform:translateY(12px)}}
+.out{opacity:0;transform:translateY(-6px) scale(.985);filter:blur(2px)}
+@keyframes in{from{opacity:0;transform:translateY(10px);filter:blur(2px)}}
 @media (prefers-reduced-motion:reduce){.intro{animation:none}}
 </style>
 </head>
@@ -31,8 +31,8 @@ p{margin:10px 0 0;color:#6B7684;font-size:clamp(16px,3.5vw,20px)}
   <p>나와 입맛 맞는 사람이 좋아한 맛집</p>
 </a>
 <script>
-const go=()=>{document.getElementById('intro').classList.add('out');setTimeout(()=>location.replace('/food-taste-map/'),300);};
-setTimeout(go,1300);document.body.addEventListener('click',go,{once:true});
+let gone=false;const go=()=>{if(gone)return;gone=true;document.getElementById('intro').classList.add('out');setTimeout(()=>location.replace('/food-taste-map/'),900);};
+setTimeout(go,1800);document.body.addEventListener('click',go,{once:true});
 </script>
 </body>
 </html>
